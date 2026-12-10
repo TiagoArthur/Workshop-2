@@ -38,6 +38,8 @@ function atualizarInterface() {
     const tagEstudante = item.estudante ? "Estudante" : "Padrão";
     li.textContent = `${item.nome} (${item.idade} anos) — ${tagEstudante} — ${formatarMoeda(item.valor)}`;
     listaInscritosEl.appendChild(li);
+    const total = inscritos.reduce((soma, item) => soma + item.valor, 0);
+    totalArrecadadoEl.textContent = formatarMoeda(total);
   });
 
 

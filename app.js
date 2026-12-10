@@ -10,6 +10,8 @@ const totalInscritosEl = document.getElementById("total-inscritos");
 const totalArrecadadoEl = document.getElementById("total-arrecadado");
 const listaInscritosEl = document.getElementById("lista-inscritos");
 
+const IDADE_MINIMA = 16;
+
 const inscritos = [];
 
 function calcularValorInscricao(isEstudante) {
@@ -57,6 +59,12 @@ form.addEventListener("submit", (event) => {
   if(idade < 16){
     mensagemEl.textContent = "A idade minima é 16 anos.";
     mensagemEl.className = "mensagem erro";
+  }
+
+  if (!Number.isFinite(idade) || idade < IDADE_MINIMA) {
+    mensagemEl.textContent = `Inscrição não permitida: idade mínima de ${IDADE_MINIMA} anos.`;
+    mensagemEl.className = "mensagem erro";
+    return;
   }
 
   const valor = calcularValorInscricao(estudante);
